@@ -177,7 +177,7 @@ class fetchmail extends rcube_plugin
         {
             $sql = "UPDATE fetchmail SET mailbox = '$mailbox', domain = '$mailbox_domain', active = '$enabled', keep = '$keep', protocol = '$protocol', src_server = '$server', src_user = '$user', src_password = '$pass', src_folder = '$folder', poll_time = '$pollinterval', fetchall = '$fetchall', usessl = '$usessl', src_auth = 'password' WHERE id = '$id'";
             $update = $this->db->query($sql);
-        	if($this->rc->config->get('fetchmail_mda_editable') == true)
+            if($this->rc->config->get('fetchmail_mda_editable') == true)
             {
             	$sql = "UPDATE fetchmail SET mda = '$mda' WHERE id = '$id'";
             	$update = $this->db->query($sql);
