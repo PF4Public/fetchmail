@@ -60,7 +60,7 @@ In case you need to edit default-set settings, you may copy `config.inc.php.dist
 * `$config['fetchmail_folder']` whether to allow users to specify IMAP folder they wish to download mail from. Default is `false`.
 * `$config['fetchmail_limit']` limits the number of external mailboxes per user allowed. Default is `10`.
 * `$config['fetchmail_mda']` allows you to specify mda field for fetchmail. This could be useful in case you want to deliver downloaded mail via MDA or LDA directly, rather than forwarding via SMTP or LMTP. For more information please refer to [fetchmail manual](http://www.fetchmail.info/fetchmail-man.html) and [fetchmail.pl](https://github.com/postfixadmin/postfixadmin/blob/master/ADDITIONS/fetchmail.pl) script. Default is `''`, i.e. not used.
-* `$config['fetchmail_mda_editable']` Option to disable writing mda to database. This prevents existing entrys from being overwritten. Default is `true`.
+* `$config['fetchmail_mda_editable']` Option to disable writing mda to database. Existing entries will not be overwritten. This e.g. allows individual mda settings to be stored for each mailbox. Default is `true`.
 
 ## License
 This software distributed under the terms of the GNU General Public License as published by the Free Software Foundation
