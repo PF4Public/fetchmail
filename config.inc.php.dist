@@ -18,9 +18,6 @@ $config['fetchmail_folder'] = false;
 // mda for fetchmail
 $config['fetchmail_mda'] = '';
 
-// Option to disable writing mda to database. This prevents existing entries from being overwritten.
-$config['fetchmail_mda_editable'] = true;
-
 // Check if servername provided by the user is valid by doing a DNS lookup
 $config['fetchmail_check_server'] = false;
 ?>
