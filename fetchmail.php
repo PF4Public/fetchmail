@@ -87,7 +87,7 @@ class fetchmail extends rcube_plugin
 		$mailbox = $this->rc->user->data['username'];
 		$explode_mailbox = explode('@', $mailbox);
 		$mailbox_user = $explode_mailbox[0];
-		$mailbox_domain = $explode_mailbox[1];
+		$mailbox_domain = $explode_mailbox[1] ?? '';
 		$protocol = rcube_utils::get_input_value('_fetchmailprotocol', rcube_utils::INPUT_POST);
 		$protocol = strtoupper($protocol); // TODO: temporary
 		$server = rcube_utils::get_input_value('_fetchmailserver', rcube_utils::INPUT_POST);
@@ -210,13 +210,20 @@ class fetchmail extends rcube_plugin
 		$id = rcube_utils::get_input_value('_id', rcube_utils::INPUT_GET);
 		$mailbox = $this->rc->user->data['username'];
 
-		// reasonable(?) defaults
+        // reasonable(?) defaults
+		$mailget_id = '';
+		$server = '';
+		$port = '993';
+		$user = '';
+		$pass = '';
+		$folder = '';
 		$pollinterval = '10';
 		$usessl = 1;
 		$fetchall = 0;
 		$keep = 1;
 		$enabled = 1;
 		$protocol = 'IMAP';
+		$out = '';
 
 		// auslesen start
 		if ($id != '' || $id != 0)
